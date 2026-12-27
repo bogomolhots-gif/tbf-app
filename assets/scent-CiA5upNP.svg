@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+<g fill="none" stroke="#5d2f29" stroke-width="3">
+  <path d="M39 37C31 13 77 17 58 5M52 39C45 25 86 22 74 9M65 41C64 33 85 34 84 21"/>
+</g>
+<circle cx="36" cy="12" r="4" fill="#f26143"/>
+<text x="60" y="67" font-family="Georgia,serif" font-size="26" text-anchor="middle" letter-spacing="2" fill="#381e1f">SCENT</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+<g transform="translate(60 40)">
+  <circle r="35.5" fill="#d92735"/>
+  <circle r="31" stroke="#fff4e6" fill="none" stroke-width="9" stroke-dasharray="11 13.35" transform="rotate(-10)"/>
+  <circle r="22.5" fill="#17181e" stroke="#fff4e6" stroke-width="2"/>
+  <path d="M-9-13L0-21L9-13L0-5ZM-9 13L0 21L9 13L0 5Z" fill="#ffd7a2"/>
+  <g transform="rotate(-7)">
+    <path d="M-54-13H54L49 14H-58Z" fill="#1d191b"/>
+    <text fill="#fff4df" font-size="24" font-weight="900" font-style="italic" font-family="Arial,sans-serif" text-anchor="middle" textLength="98" lengthAdjust="spacingAndGlyphs" y="9">FISHKA</text>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ТБФ App</title>
+    <meta name="description" content="Миксолог, «Ключи от ночи» и Food Cost ТБФ. Открой нужный раздел в Telegram." />
+    <meta name="theme-color" content="#101314" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="ТБФ App" />
+    <link rel="preconnect" href="https://tbf-api-karen-djin.waw0.amvera.tech" crossorigin />
+    <link rel="icon" href="/tbf-app/tbf-app-icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/tbf-app/tbf-app-icon.png" />
+    <link rel="preload" href="/tbf-app/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      #tbf-boot {position:fixed;inset:0;display:grid;place-items:center;overflow:auto;box-sizing:border-box;
+        background:radial-gradient(ellipse at 50% 30%,#22302d 0,transparent 58%),#101314;
+        color:#f6faf1;text-align:center;padding:32px 18px;font:16px/1.45 system-ui,sans-serif}
+      #tbf-boot section{max-width:290px}
+      #tbf-boot strong{display:block;font-weight:840;font-size:33px;letter-spacing:-.04em}
+      #tbf-boot span{color:#d7fb78}
+      #tbf-boot p{margin:8px 0 18px;color:#c5cfcd}
+      #tbf-boot i{display:block;width:126px;margin:12px auto;height:4px;border-radius:4px;background:#ffffff17;overflow:hidden}
+      #tbf-boot i:before{display:block;height:100%;width:48%;background:linear-gradient(90deg,#9686ef,#c7ff77);
+        content:"";border-radius:4px;animation:tbf-progress 1.15s ease-in-out infinite alternate}
+      @keyframes tbf-progress{to{transform:translateX(110%)}}
+      #tbf-boot button{border:0;background:#d7fb78;color:#162111;padding:13px 22px;
+        border-radius:15px;min-height:48px;font:inherit;font-weight:740}
+      #tbf-boot button:focus-visible{outline:2px solid white;outline-offset:4px}
+      #tbf-boot[data-delayed] i{display:none}
+      @media(prefers-reduced-motion:reduce){#tbf-boot i:before{animation:none;width:100%}}
+    </style>
+    <script async id="tbf-telegram" src="https://telegram.org/js/telegram-web-app.js"
+      onload="this.dataset.settled='1'" onerror="this.dataset.settled='1'"></script>
+    <script type="module" crossorigin src="/tbf-app/assets/index-B17KngfU.js"></script>
+    <link rel="modulepreload" crossorigin href="/tbf-app/assets/rolldown-runtime-Dw2cE7zH.js">
+    <link rel="modulepreload" crossorigin href="/tbf-app/assets/hub-CR_7ATZT.js">
+    <link rel="stylesheet" crossorigin href="/tbf-app/assets/hub-DWn1bbPT.css">
+  </head>
+  <body>
+    <div id="root">
+      <main id="tbf-boot" aria-label="Запуск ТБФ App">
+        <section>
+          <strong>ТБФ <span>App</span></strong>
+          <p role="status">Открываем приложение…</p>
+          <i aria-hidden="true"></i>
+          <button type="button" hidden>Обновить</button>
+        </section>
+      </main>
+    </div>
+    <script>
+      // Works even if a network failure prevented the SDK or entry module from loading.
+      (() => {
+        const boot = document.getElementById("tbf-boot");
+        const retry = boot.querySelector("button");
+        retry.addEventListener("click", () => location.reload());
+        function offerRetry(message) {
+          if (!boot.isConnected || boot.hasAttribute("data-delayed")) return;
+          boot.setAttribute("data-delayed","");
+          boot.querySelector("p").textContent=message;
+          retry.hidden=false;
+        }
+        boot.addEventListener("tbf:telegram-missing", () => offerRetry("Нет связи с Telegram. Проверь интернет и обнови страницу."));
+        setTimeout(() => offerRetry("Загрузка занимает больше времени. Можно подождать или попробовать ещё раз."), 5000);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+<g transform="translate(60 34)" fill="none">
+  <circle r="24" stroke="#50eccc" stroke-width="3"/>
+  <path d="M-16 12L0-16L16 12H-16Z" stroke="#c9f9e9" stroke-width="4"/>
+  <ellipse rx="47" ry="9" stroke="#9993ff" stroke-width="3" transform="rotate(-24)"/>
+</g>
+<text fill="#c9f9e9" x="60" y="74" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" textLength="106" lengthAdjust="spacingAndGlyphs" font-weight="700">ATMOSPHERE</text>
+</svg>

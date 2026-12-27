@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org/js/telegram-web-app.js https://sad.adsgram.ai/js/sad.min.js 'sha256-mfTE8NmvF0fc3WjapYXaDDNp2tKLbKPtUnqxm7IAo/w='; connect-src 'self' https://tbf-miniapp-karen-djin.waw0.amvera.tech https://config.ton.org https://raw.githubusercontent.com https://tonbridge.telegram.org https://walletbot.me https://api.adsgram.ai https://image.adsgram.ai https://images.adsgram.ai; style-src 'self' 'unsafe-inline'; media-src 'self' blob: https://image.adsgram.ai https://images.adsgram.ai; img-src 'self' https: data: blob:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131522">
+  <meta name="description" content="Пиксельный симулятор кальянной. Начни в гараже, подбери оборудование и открой сеть заведений.">
+  <title>Ключи от ночи — ТБФ</title>
+  <link rel="icon" href="/tbf-app/night/art/pixel-icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/tbf-app/night/art/pixel-icon-192.png">
+  <link rel="manifest" href="/tbf-app/night/manifest.webmanifest">
+  <link rel="stylesheet" href="/tbf-app/assets/night/club-8be07befeb29840c.css">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <script type="module" src="/tbf-app/assets/night/club-DH0mXnI7k7D0L2L1.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К игре</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#room/business" class="brand"><span class="game-icon" data-icon="key" aria-hidden="true"></span><strong>Ключи от ночи</strong></a>
+      <details id="game-sections" class="game-sections">
+        <summary><span class="game-icon" data-icon="menu" aria-hidden="true"></span><span>Меню</span></summary>
+        <nav class="navigation" aria-label="Разделы игры">
+          <a href="#room/business" data-nav="room"><span class="game-icon" data-icon="club" aria-hidden="true"></span>Мой клуб</a>
+          <a href="#management/interior" data-nav="growth"><span class="game-icon" data-icon="hammer" aria-hidden="true"></span>Развитие</a>
+          <a href="#inventory" data-nav="inventory"><span class="game-icon" data-icon="crate" aria-hidden="true"></span>Склад</a>
+          <a href="#more" data-nav="more"><span class="game-icon" data-icon="pin" aria-hidden="true"></span>Ещё</a>
+          <a href="#collection" data-nav="collection"><span class="game-icon" data-icon="profile" aria-hidden="true"></span>Профиль</a>
+          <a href="#guide" data-nav="guide"><span class="game-icon" data-icon="lantern" aria-hidden="true"></span>Как играть</a>
+          <a href="#help" data-nav="help"><span class="game-icon" data-icon="receipt" aria-hidden="true"></span>Справка</a>
+          <a href="/tbf-app/?section=mixologist" aria-label="Открыть Миксолог">Миксолог</a><a href="/tbf-app/?section=hub" aria-label="На главную ТБФ App">ТБФ App</a>
+          <button type="button" id="night-sound" class="sound-toggle" aria-pressed="false" aria-label="Включить звук" title="Включить звук"><span class="game-icon" data-icon="mute" aria-hidden="true"></span>Звук</button>
+          <span class="header-season" id="season-label"></span>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="main" tabindex="-1">
+    <div class="loading" aria-live="polite">
+      <span role="status">Загружаем клуб…</span>
+      <div id="entry-retry" class="dialog-actions" hidden>
+        <button type="button" class="button primary">Обновить игру</button>
+      </div>
+    </div>
+  </main>
+  <script id="entry-recovery">setTimeout(() => {
+  const retry = document.getElementById('entry-retry');
+  if (!retry) return;
+  retry.querySelector('button').addEventListener('click', () => location.reload());
+  retry.hidden = false;
+}, 10000);</script>
+  <nav class="game-dock" aria-label="Быстрый доступ">
+    <a href="#room/business" data-nav="room"><span class="game-icon" data-icon="club" aria-hidden="true"></span><span>Клуб</span></a>
+    <a href="#management/interior" data-nav="growth"><span class="game-icon" data-icon="hammer" aria-hidden="true"></span><span>Развитие</span></a>
+    <a href="#inventory" data-nav="inventory"><span class="game-icon" data-icon="crate" aria-hidden="true"></span><span>Склад</span></a>
+    <a href="#more" data-nav="more"><span class="game-icon" data-icon="menu" aria-hidden="true"></span><span>Ещё</span></a>
+  </nav>
+
+  <dialog id="account-changed" class="name-dialog" role="alertdialog" aria-labelledby="account-title" aria-describedby="account-help">
+    <h2 id="account-title">Аккаунт сменился</h2>
+    <p id="account-help" class="body-copy">Игра открыта под другим профилем. Проверь аккаунт в Telegram и обнови игру. Несохранённые изменения пропадут.</p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" class="button secondary">Позже</button>
+      <button type="button" class="button primary" id="account-reload">Обновить</button>
+    </form>
+  </dialog>
+  <dialog id="name-dialog" class="name-dialog" aria-labelledby="venue-name-heading">
+    <form id="name-form">
+      <h2 id="venue-name-heading">Название заведения</h2>
+      <label class="field-label" for="venue-name">Как его увидят в городе</label>
+      <input id="venue-name" name="name" required minlength="2" maxlength="60" autocomplete="off">
+      <p id="name-error" class="form-error" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button secondary" id="cancel-name">Отмена</button>
+        <button type="submit" class="button primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="link-dialog" class="name-dialog" aria-labelledby="link-title" aria-describedby="link-description">
+    <h2 id="link-title"></h2>
+    <div class="night-dialog-pane">
+      <p id="link-description" class="body-copy"></p>
+      <div id="result-card-preview" class="result-card-preview" hidden>
+        <img id="result-card-image" width="1080" height="720" alt="">
+        <a id="download-result-card" class="side-link" download>Скачать карточку <span aria-hidden="true">↓</span></a>
+      </div>
+      <input type="url" id="link-value" aria-label="Ссылка" readonly>
+      <p id="link-status" class="form-error" aria-live="polite"></p>
+    </div>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" class="button secondary">Закрыть</button>
+      <button type="button" class="button primary" id="copy-link">Скопировать</button>
+      <a class="button primary" id="open-link" hidden>Открыть в Telegram</a>
+    </form>
+  </dialog>
+  <dialog id="proof-dialog" class="name-dialog proof-dialog" aria-labelledby="proof-title">
+    <h2 id="proof-title" tabindex="-1" autofocus></h2>
+    <div class="night-dialog-pane">
+      <div id="proof-content"></div>
+      <p id="proof-status" class="wallet-status" role="status"></p>
+    </div>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" class="button secondary">Закрыть</button>
+      <button type="button" class="button primary" id="download-proof">Скачать JSON</button>
+    </form>
+  </dialog>
+  <p class="notice" id="notice" role="status" hidden>
+    <span class="game-icon" data-icon="bell" aria-hidden="true"></span><span data-notice-text></span>
+  </p>
+</body>
+</html>

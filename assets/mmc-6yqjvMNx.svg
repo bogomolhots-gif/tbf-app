@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+<g transform="translate(60 25)"><path fill="#50edeb" d="M-40 16V-16L-22 0L-4-16V16H-13V3L-22 12L-31 3V16Z"/><path fill="#89afff" d="M4 16V-16L22 0L40-16V16H31V3L22 12L13 3V16Z"/></g>
+<text font-family="Arial,sans-serif" x="60" y="71" font-size="21" font-weight="800" text-anchor="middle" fill="#e3fcff" textLength="42" lengthAdjust="spacingAndGlyphs" letter-spacing="1.5">MMC</text>
+</svg>
