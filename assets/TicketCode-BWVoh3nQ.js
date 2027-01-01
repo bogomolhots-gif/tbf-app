@@ -1,0 +1,1 @@
+import{require_jsx_runtime as e}from"./hub-DnvWhd26.js";import{QRCodeSVG as t}from"./esm-DBvKPWSd.js";var n=e();function r({value:e}){return(0,n.jsx)(t,{value:e,level:`M`,marginSize:4,size:300,fgColor:`#101817`,title:`Код рецепта для Food Cost`,role:`img`})}export{r as default};
